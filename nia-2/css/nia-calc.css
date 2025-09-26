@@ -1,0 +1,501 @@
+body {
+    line-height: 1;
+    margin: 0;
+}
+ol,
+ul {
+    list-style: none;
+    margin: 0;
+}
+body,
+html {
+    font-size: 62.5%;
+}
+a {
+    text-decoration: none;
+}
+a,
+a:hover,
+a:visited {
+    color: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+@media screen and (max-width: 1200px) {
+    .container {
+        display: block;
+    }
+}
+@media screen and (max-width: 800px) {
+    .container {
+        display: block;
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+.color-black {
+    color: #000;
+}
+.bg-color-black {
+    background-color: #000;
+}
+.text-shadow-color-black {
+    text-shadow: 0 0 4rem #000;
+}
+.color-white {
+    color: #fff;
+}
+.bg-color-white {
+    background-color: #fff;
+}
+.text-shadow-color-white {
+    text-shadow: 0 0 4rem #fff;
+}
+.color-grey {
+    color: #f2f2f2;
+}
+.bg-color-grey {
+    background-color: #f2f2f2;
+}
+.text-shadow-color-grey {
+    text-shadow: 0 0 4rem #f2f2f2;
+}
+.color-darkgrey {
+    color: #d9d9d9;
+}
+.bg-color-darkgrey {
+    background-color: #d9d9d9;
+}
+.text-shadow-color-darkgrey {
+    text-shadow: 0 0 4rem #d9d9d9;
+}
+.color-blue {
+    color: #002c49;
+}
+.bg-color-blue {
+    background-color: #002c49;
+}
+.text-shadow-color-blue {
+    text-shadow: 0 0 4rem #002c49;
+}
+.color-green {
+    color: #308aa5;
+}
+.bg-color-green {
+    background-color: #308aa5;
+}
+.text-shadow-color-green {
+    text-shadow: 0 0 4rem #308aa5;
+}
+.c-form-addon-name,
+.c-form-subtitle,
+.c-roi-box h4,
+.c-roi-box label,
+.c-table-summary tr:first-child,
+.c-totals-box h4,
+.label-font,
+form label {
+    font-family: Roboto, sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    font-weight: 500;
+}
+.c-form-section-title,
+.c-roi-box h3,
+.c-totals-box h3,
+.pdf-bold,
+.pdf-num,
+.pdf-num-big,
+.pdf-num-large,
+.pdf-title-cover,
+.s-f1 {
+    font-family: Roboto, sans-serif;
+    font-size: 2.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    font-weight: 700;
+    color: #002c49;
+}
+.c-form-addon-group,
+.pdf-label,
+.pdf-label-cover,
+.pdf-num-grey,
+.pdf-product-name,
+.s-p,
+table {
+    font-family: Roboto, sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1rem;
+    font-weight: 400;
+    line-height: 2rem;
+}
+.pdf-product-brand {
+    color: #002c49;
+    font-size: 11px;
+    font-weight: 600;
+    width: 105px;
+    line-height: 1.5;
+    letter-spacing: inherit;
+    font-family: Roboto, sans-serif;
+    text-transform: capitalize;
+}
+.m-left-small {
+    margin-left: 1rem;
+}
+#tempDiv {
+    display: none;
+}
+
+form {
+    border-radius: 7px;
+    padding: 0;
+    margin: 0;
+    max-width: 800px;
+}
+form label {
+    display: block;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    margin-left: 1rem;
+}
+form input {
+    display: block;
+    margin-bottom: 0.66667rem;
+}
+form input[type="date"],
+form input[type="email"],
+form input[type="number"],
+form input[type="password"],
+form input[type="tel"],
+form input[type="text"],
+form input[type="url"],
+form textarea {
+    min-height: 4rem;
+}
+form input[type="date"],
+form input[type="email"],
+form input[type="number"],
+form input[type="password"],
+form input[type="tel"],
+form input[type="text"],
+form input[type="url"],
+form select,
+form textarea {
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-block;
+    padding: 8px 12px;
+    width: 100%;
+    margin: 0;
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    border-top-color: silver;
+    box-sizing: border-box;
+    border-radius: 5px;
+    font-size: 15px;
+    color: #404040;
+    outline: none;
+}
+form select {
+    max-height: 4rem;
+}
+.c-form-section-title {
+    padding: 2rem 0;
+}
+.c-form-subtitle {
+    margin: 1rem 0;
+}
+.c-form-addon-group {
+    flex: 1;
+    max-width: 33%;
+    align-items: flex-start;
+}
+.c-form-addon-name {
+    font-weight: 700;
+}
+.c-form-section {
+    margin: 0;
+    padding: 0 2rem 2rem;
+}
+.c-form-row {
+    display: flex;
+    align-items: flex-end;
+}
+.c-form-row .c-form-col:last-child {
+    margin-right: 0;
+}
+@media screen and (max-width: 600px) {
+    .c-form-row {
+        display: block;
+    }
+}
+.c-form-row-narrow {
+    display: flex;
+    align-items: center;
+}
+.c-form-row-narrow label {
+    font-size: 12px;
+    margin-left: 5%;
+    max-width: 30%;
+}
+.c-form-row-narrow input {
+    max-width: 50%;
+}
+.c-row-checkbox {
+    display: flex;
+    align-items: flex-end;
+}
+.c-form-col {
+    flex: 1;
+    margin-right: 4rem;
+}
+.c-form-full-width {
+    min-width: 100%;
+}
+.c-form-extra-wide {
+    min-width: 70%;
+}
+.c-form-group {
+    display: flex;
+}
+.c-form-group .c-form-state {
+    width: 80%;
+    margin-right: 0.66667rem;
+}
+#form-basic-info {
+    background-color: #f2f2f2;
+}
+#form-basic-info-units {
+    background-color: #d9d9d9;
+}
+#form-toilets {
+    margin-top: 1rem;
+    background-color: #f2f2f2;
+}
+#form-toilet-addons {
+    background-color: #d9d9d9;
+}
+#form-addons,
+#form-aerators,
+#form-showerheads,
+#form-totals {
+    margin-top: 1rem;
+    background-color: #f2f2f2;
+}
+#form-totals-results {
+    background-color: #d9d9d9;
+}
+table {
+    width: 100%;
+}
+.c-table-summary tr:nth-child(odd) {
+    background: #d9d9d9;
+}
+.c-table-summary tr:first-child {
+    background: #f2f2f2;
+}
+.c-table-summary tr:last-child td {
+    padding: 0;
+}
+tr {
+    width: 100%;
+    line-height: 3rem;
+}
+tr td:first-child {
+    width: 61%;
+}
+td {
+    width: 13%;
+    padding-left: 1rem;
+}
+body {
+    overflow-x: hidden;
+    position: relative;
+}
+.pdf-page {
+    background-color: #fff;
+    width: 637.5px;
+    height: 825px;
+    top: 0;
+    left: -700px;
+    text-transform: uppercase;
+}
+.pdf-page,
+.pdf-page div,
+.pdf-page img {
+    position: absolute;
+}
+.pdf-bold {
+    font-size: 8px;
+}
+.pdf-bold,
+.pdf-num {
+    letter-spacing: inherit;
+}
+.pdf-num {
+    font-size: 10px;
+    text-align: center;
+}
+.pdf-num-grey {
+    color: #898a8d;
+    font-size: 9px;
+    text-align: right;
+    letter-spacing: inherit;
+}
+.pdf-num-big {
+    font-size: 12px;
+}
+.pdf-num-big,
+.pdf-num-large {
+    text-align: center;
+    letter-spacing: inherit;
+}
+.pdf-num-large {
+    font-size: 16px;
+}
+.pdf-label {
+    color: #898a8d;
+    font-size: 9px;
+    letter-spacing: inherit;
+}
+.pdf-label-cover {
+    text-transform: none;
+    font-weight: 200;
+}
+.pdf-label-cover,
+.pdf-title-cover {
+    color: #002c49;
+    font-size: 11px;
+    letter-spacing: 0.15px;
+}
+.pdf-product-name {
+    color: #898a8d;
+    font-size: 10px;
+    font-weight: 500;
+    width: 105px;
+    line-height: 1.5;
+    letter-spacing: inherit;
+}
+.pdf-checkbox {
+    width: 7px;
+    height: 7px;
+    background-color: #009ba7;
+}
+img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+.c-results-content {
+    min-width: 380px;
+    margin-left: 20px;
+}
+.c-results-content input[type="date"],
+.c-results-content input[type="email"],
+.c-results-content input[type="number"],
+.c-results-content input[type="password"],
+.c-results-content input[type="tel"],
+.c-results-content input[type="text"],
+.c-results-content input[type="url"],
+.c-results-content textarea {
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-block;
+    min-height: 4rem;
+    padding: 8px 12px;
+    width: 20%;
+    margin: 0;
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    border-top-color: silver;
+    box-sizing: border-box;
+    border-radius: 5px;
+    font-size: 15px;
+    color: #404040;
+    outline: none;
+}
+.c-results-content h4,
+.c-results-content label {
+    margin-bottom: 4px;
+}
+.c-button-holder {
+    background-color: #002c49;
+    border-radius: 7px 7px 0 0;
+    color: #fff;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-around;
+}
+.u-form-btn {
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 5px;
+    padding: 1rem;
+
+}
+.reset-btn {
+    background: none;
+    color: #fff;
+    margin-left: 20px;
+    padding: 1rem 0;
+}
+.c-totals-box {
+    background-color: #002c49;
+    border-top: 1px solid #20455d;
+    border-bottom: 1px solid #20455d;
+    color: #fff;
+    padding: 10px 20px;
+}
+.c-totals-box h4 {
+    color: #308aa5;
+}
+.c-totals-box h3 {
+    color: #fff;
+    text-transform: none;
+    margin-top: 0;
+}
+.c-roi-box {
+    background-color: #002c49;
+    border-radius: 0 0 7px 7px;
+    color: #fff;
+    padding: 10px 20px;
+}
+.c-roi-box label {
+    color: #fff;
+    margin-left: 10px;
+}
+.c-roi-box input {
+    margin-bottom: 10px;
+}
+.c-roi-box h4 {
+    color: #308aa5;
+}
+.c-roi-box h3 {
+    color: #fff;
+    text-transform: none;
+    margin-top: 0;
+}
+#cap-rate {
+    margin: 1rem 0;
+    width: 80px;
+}
+/*# sourceMappingURL=sas-calc.css.map */

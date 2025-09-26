@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<reference>
+	<defaults
+		num-units="200"
+		num-people="3"
+		num-toilet="200"
+		num-shower="200"
+		num-faucet-kitchen="100"
+		num-faucet-bathroom="200"
+		heat-cost-gas="0.60"
+		heat-cost-electric="0.06"
+		heat-units="Gas"
+		water-cost-gals="6.06"
+		water-cost-ccf="4.53"
+		water-units="Gals"
+		current-toilet-flowrate="2.76"
+		current-shower-gpm="3.0"
+		current-faucet-kitchen-gpm="2.55"
+		current-faucet-bathroom-gpm="1.88"
+		cap-rate="0.75"
+	></defaults>
+	
+	<constants
+		toilet-time="5"
+		shower-time="10"
+		faucet-kitchen-time="5" 
+		faucet-bathroom-time="5" 
+		toilet-days="365"
+		shower-days="365"
+		faucet-kitchen-days="260"
+		faucet-bathroom-days="260"
+		shower-minutes="20"
+		faucet-kitchen-minutes="30"
+		faucet-bathroom-minutes="30"
+		gallons-per-unit-ccf="748"
+		gallons-per-unit-1000="1000"
+		hot-water-mult-shower=".2"
+		hot-water-mult-faucet-kitchen=".2"
+		hot-water-mult-faucet-bathroom=".2"
+		cost-per-therm="1.30"
+		cost-per-kwh=".104"
+		faucet-kitchen-therms-existing="54"
+		faucet-kitchen-therms-niagara="12"
+		faucet-kitchen-kwh-existing="970"
+		faucet-kitchen-kwh-niagara="220"
+		faucet-bathroom-therms-existing="54"
+		faucet-bathroom-therms-niagara="12"
+		faucet-bathroom-kwh-existing="970"
+		faucet-bathroom-kwh-niagara="220"
+		shower-therms-existing="140"
+		shower-therms-niagara="84"
+		shower-kwh-existing="2534"
+		shower-kwh-niagara="1521"
+	>
+	</constants>
+	
+	<toilets>
+		<toilet>
+			<name>0.8 GPF Single Flush, Elongated Bowl, 12” Rough-In</name>
+			<flowrate>0.8</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_08GPFSingleFlushElongatedBowl12inRoughIn.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>0.8 GPF Single Flush, Round Bowl, 12” Rough-In</name>
+			<flowrate>0.8</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_08GPFSingleFlush12RoundBowl.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>0.8 GPF Single Flush, Round Bowl, 10” Rough-In</name>
+			<flowrate>0.8</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_08GPFSingleFlush10RoundBowl.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>0.95 GPF Rear Outlet, Elongated Bowl, 4” Rough-In</name>
+			<flowrate>0.95</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_095GPFRearOutletElongatedBowl4inRoughIn.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>0.8 GPF One Piece, Elongated Bowl, 12” Rough-In</name>
+			<flowrate>0.8</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_08GPFOnePieceElongatedBowl12inRoughIn.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>0.5/0.95 GPF Dual Flush, Elongated Bowl, 12” Rough-In</name>
+			<flowrate>0.65</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_05095GPFDualFlushElongatedBowl12inRoughIn.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>0.8 GPF Side Handle, Elongated Bowl, 12” Rough-In</name>
+			<flowrate>0.8</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_08GPFSideHandleElongatedBowl12inRoughIn.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>0.8 GPF Side Handle, Round Bowl, 12” Rough-In</name>
+			<flowrate>0.8</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_08GPFSideHandleRoundBowl12inRoughIn.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>0.8 GPF Side Handle, Round Bowl, 10” Rough-In</name>
+			<flowrate>0.8</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_08GPFSideHandleRoundBowl10inRoughIn.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>0.8 GPF Phantom, Elongated Bowl, 12” Rough-In</name>
+			<flowrate>0.8</flowrate>
+			<cost>130.00</cost>
+			<product-image>Stealth_08GPFPhantomElongatedBowl12inRoughIn.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>1.28 GPF Sentinel, Elongated Bowl</name>
+			<flowrate>1.28</flowrate>
+			<cost>130.00</cost>
+			<product-image>Ecologic128SentinelElongatedBowl.jpg</product-image>
+		</toilet>
+		
+		<toilet>
+			<name>1.28 GPF Sentinel, Round Bowl</name>
+			<flowrate>1.28</flowrate>
+			<cost>130.00</cost>
+			<product-image>Ecologic128GPFSentinelRoundBowl.jpg</product-image>
+		</toilet>
+		
+	</toilets>
+	
+	<showerheads>
+		
+		<showerhead>
+			<name>1.25 GPM Earth® Showerhead</name>
+			<gpm>1.25</gpm>
+			<cost>0.00</cost>
+			<product-image>Earth_Fixed_N29CH_Side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM Earth® Showerhead</name>
+			<gpm>1.5</gpm>
+			<cost>0.00</cost>
+			<product-image>Earth_Fixed_N29CH_Side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM Sava Spa™ Showerhead</name>
+			<gpm>1.5</gpm>
+			<cost>0.00</cost>
+			<product-image>Sava_N25CH_Side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>2.0 GPM Rainfall™ Showerhead</name>
+			<gpm>2.0</gpm>
+			<cost>10.00</cost>
+			<product-image>Rainfall_N9520CH_angle.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM HotStart™ Showerhead</name>
+			<gpm>1.5</gpm>
+			<cost>15.00</cost>
+			<product-image>HotStart_N9860CH-1.5_side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.0 / 1.5 GPM Bi-Max®</name>
+			<gpm>1.25</gpm>
+			<cost>15.00</cost>
+			<product-image>Bi-Max_N2610CH-side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM Luxury Spa™</name>
+			<gpm>1.5</gpm>
+			<cost>15.00</cost>
+			<product-image>LuxurySpa_N2150_side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM Vara Spa™</name>
+			<gpm>1.5</gpm>
+			<cost>15.00</cost>
+			<product-image>Vara_Fixed_N9620CH_side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM Earth® Tamperproof</name>
+			<gpm>1.5</gpm>
+			<cost>15.00</cost>
+			<product-image>Earth_Fixed_N29CH_Side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM Earth® with Soap & Soak</name>
+			<gpm>1.5</gpm>
+			<cost>15.00</cost>
+			<product-image>Earth_SoapAndSoak.jpg</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM Earth® Handheld</name>
+			<gpm>1.5</gpm>
+			<cost>15.00</cost>
+			<product-image>Earth_Fixed_N29CH_Side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM Vara Spa™ Handheld</name>
+			<gpm>1.5</gpm>
+			<cost>15.00</cost>
+			<product-image>Vara_Fixed_N9620CH_side.png</product-image>
+		</showerhead>
+		
+		<showerhead>
+			<name>1.5 GPM Vara Spa™ Combo</name>
+			<gpm>1.5</gpm>
+			<cost>15.00</cost>
+			<product-image>Vara_Fixed_N9620CH_side.png</product-image>
+		</showerhead>
+		
+	</showerheads>
+	
+	<faucets>
+		
+		<faucet location="kitchen">
+			<name>1.5 GPM Dual Spay with Valve</name>
+			<gpm>1.5</gpm>
+			<cost>0.00</cost>
+			<product-image>Kitchen_DualSpray_PauseValve_N3126VP-C-side.png</product-image>
+		</faucet>
+		
+		<faucet location="kitchen">
+			<name>1.5 GPM Dual Thread</name>
+			<gpm>1.5</gpm>
+			<cost>0.00</cost>
+			<product-image>DualThread_1.5BubbleFixedMount_N3210B-PC-side.png</product-image>
+		</faucet>
+		
+		<faucet location="kitchen">
+			<name>1.0 GPM Dual Thread</name>
+			<gpm>1.0</gpm>
+			<cost>0.00</cost>
+			<product-image>DualThread_1.0BubbleFixedMount_N3210B-PC-side.png</product-image>
+		</faucet>
+		
+		<faucet location="bathroom">
+			<name>0.5 GPM Dual Thread [needle]</name>
+			<gpm>0.5</gpm>
+			<cost>0.00</cost>
+			<product-image>DualThread_FixedMountNeedle0.5_N3210N-PC-side.png</product-image>
+		</faucet>
+		
+		<faucet location="bathroom">
+			<name>1.5 GPM Dual Thread</name>
+			<gpm>1.5</gpm>
+			<cost>0.00</cost>
+			<product-image>DualThread_1.5BubbleFixedMount_N3210B-PC-side.png</product-image>
+		</faucet>
+		
+		<faucet location="bathroom">
+			<name>1.0 GPM Dual Thread</name>
+			<gpm>1.0</gpm>
+			<cost>0.00</cost>
+			<product-image>DualThread_1.0BubbleFixedMount_N3210B-PC-side.png</product-image>
+		</faucet>
+		
+		<faucet location="bathroom">
+			<name>0.5 / 1.0 / 1.5 GPM Tri-Max™ - Needle</name>
+			<gpm>1.0</gpm>
+			<cost>15.00</cost>
+			<product-image>TriMax_FixedMount_Needle.png</product-image>
+		</faucet>
+		
+		<faucet location="bathroom">
+			<name>0.5 / 1.0 / 1.5 GPM Tri-Max™ - Bubble</name>
+			<gpm>1.0</gpm>
+			<cost>15.00</cost>
+			<product-image>TriMax_FixedMount_Bubble.png</product-image>
+		</faucet>
+		
+		<faucet location="bathroom">
+			<name>0.5 GPM Tamperproof - Needle</name>
+			<gpm>0.5</gpm>
+			<cost>15.00</cost>
+			<product-image>tamperproof_needle.png</product-image>
+		</faucet>
+		
+		<faucet location="bathroom">
+			<name>1.0 GPM Tamperproof - Bubble</name>
+			<gpm>1.0</gpm>
+			<cost>15.00</cost>
+			<product-image>tamperproof_bubble.png</product-image>
+		</faucet>
+		
+	</faucets>
+	
+	<addons>
+		
+		<addon type="toiletseat" check="checked">
+			<name>Basic Plastic</name>
+			<description>1” - Round/Elongated</description>
+			<description2></description2>
+			<cost>0.00</cost>
+			<unit></unit>
+		</addon>
+		
+		<addon type="toiletseat" check="">
+			<name>Plastic Slow Close</name>
+			<description>1” - Round/Elongated</description>
+			<description2></description2>
+			<cost>15.00</cost>
+			<unit></unit>
+		</addon>
+		
+		<addon type="supplyline" check="checked">
+			<name>PVC Connector</name>
+			<description>Braided - 16” or 20”</description>
+			<description2></description2>
+			<cost>0.00</cost>
+			<unit></unit>
+		</addon>
+		
+		<addon type="supplyline" check="">
+			<name>Stainless Steel Connector</name>
+			<description>Braided - 16” or 20”</description>
+			<description2></description2>
+			<cost>3.00</cost>
+			<unit></unit>
+		</addon>
+		
+		<!-- <addon type="warranty" check="checked">
+			<name>Basic Warranty</name>
+			<description>90 Day Warranty on Labor.</description>
+			<description2>10 Year Limited Lifetime Warranty on Products.</description2>
+			<cost>0.00</cost>
+			<unit>per kit install</unit>
+		</addon>
+		
+		<addon type="warranty" check="">
+			<name>Extended Warranty 1</name>
+			<description>1 Year Warranty on Labor.</description>
+			<description2>12 Year Limited Lifetime Warranty on Products.</description2>
+			<cost>3.00</cost>
+			<unit>per kit install</unit>
+		</addon>
+		
+		<addon type="warranty" check="">
+			<name>Extended Warranty 2</name>
+			<description> 2 Year Warranty on Labor.</description>
+			<description2>15 Year Limited Lifetime Warranty on Products.</description2>
+			<cost>5.00</cost>
+			<unit>per kit install</unit>
+		</addon> -->
+		
+	</addons>
+	
+</reference>

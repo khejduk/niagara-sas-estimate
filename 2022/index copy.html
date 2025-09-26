@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- partial:_header.html -->
+<head>
+
+  <!-- Basic Page Needs
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <title>SAS Proposal Form Builder</title>
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <!-- Mobile Specific Metas
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- FONT
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300&display=swap" rel="stylesheet">
+
+  <!-- CSS
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+ <link rel="stylesheet" href="css/sas-calc.css">
+  
+  <!-- Scripts
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+   <script
+  src="https://code.jquery.com/jquery-3.4.1.min.js"
+  integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+  crossorigin="anonymous"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
+ 
+  <script type="text/javascript" src="js/calcs/html2canvas.min.js"></script>
+
+   <script src="js/sas-calc.js"></script>
+  
+  <!-- Favicon
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
+</head>
+<!-- partial -->
+
+<!-- partial:_body.html -->
+<body>
+
+  <div class="container">
+    <div class="c-header-wrap">
+      <img src="images/form-assets/header.gif" />
+    </div>
+  </div>
+
+  <div class="container">
+
+    <form id="entry-form" class=""  method="post" action="">
+      <!-- partial:_form-basicinfo.html -->
+      <div id="form-basic-info" class="c-form-section">
+
+	<div class="c-form-section-title">Information</div>
+
+	<div class="c-form-row">
+		<div class="c-form-full-width">
+			<label for="name">Property Name</label>
+			<input id="name" name="name"  value="" type="text">
+		</div>
+	</div>
+
+	<div class="c-form-row">
+
+		<div class="c-form-col">
+
+			<div>
+				<label for="street-address-1">Street Address</label>
+				<input id="street-address-1" name="street-address-1"  value="" type="text">
+				<input id="street-address-2" name="street-address-2"  value="" type="text">
+			</div>
+
+			<div>
+				<label for="city">City</label>
+				<input id="city" name="city"  value="" type="text">
+			</div>
+
+			<div class="c-form-group">
+				<div class="c-form-state">
+					<label for="state">State</label>
+					<input id="state" name="state"  value="" type="text">
+				</div>
+				<div class="c-form-zip">
+					<label for="zip">Zip Code</label>
+					<input id="zip" name="zip"  maxlength="15" value="" type="number">
+				</div>
+			</div>
+			<div>
+				<label for="delivery-date">Proposal Delivery Date</label>
+				<input type="date" id="delivery-date" name="delivery-date"  value="" >
+			</div>
+		</div>
+		
+		<div class="c-form-col">
+			<div>
+				<label for="rep-name">Sales Rep Name</label>
+				<input id="rep-name" name="rep-name"  value="" type="text">
+			</div>
+
+			<div>
+				<label for="rep-title">Sales Rep Title</label>
+				<input id="rep-title" name="rep-title"  value="" type="text">
+			</div>
+
+			<div>
+				<label for="phone">Phone</label>
+				<input id="phone" name="phone"  value="" type="text">
+			</div>
+
+			<div>
+				<label for="email">Email</label>
+				<input id="email" name="email"  value="" type="text">
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div id="form-basic-info-units" class="c-form-section">
+
+		
+		<div class="c-form-row">
+			<div class="c-form-col">
+				<label class="description description-right" for="num-units">Units</label>
+				<input id="num-units" name="num-units" type="number" maxlength="255" value="300"/>
+			</div>
+			
+			<div class="c-form-col">
+				<div class="c-form-group">
+					<input id="heat-cost" name="heat-cost" type="number" maxlength="255" value="0.60"/>
+					<select class="m-left-small" id="heat-units" name="heat-units"> 
+						<option value="Gas" selected="selected">Rate / Therm</option>
+						<option value="Electric" >Rate / kWh</option>
+					</select>
+				</div>
+			</div>
+		</div>
+
+		<div class="c-form-row">
+			<div class="c-form-col">
+				<label class="description description-right" for="num-people">Persons Per Unit</label>
+				<input id="num-people" name="num-people" type="number" maxlength="255" value="3"/>
+			</div>
+			
+			<div class="c-form-col">
+				<div class="c-form-group">
+					<input id="water-cost" name="water-cost" type="number" maxlength="255" value="6.06"/>
+					<select class="m-left-small" id="water-units" name="water-units"> 
+						<option value="Gals" >Rate / 1000 Gallons</option>
+						<option value="CCF" selected="selected">Rate / 1000 CCF</option>
+					</select>
+				</div>
+			</div>
+		</div>
+
+</div>
+      <!-- partial -->
+      <!-- partial:_form-toilets.html -->
+      <div id="form-toilets" class="c-form-section">
+
+	<div class="c-form-section-title">Toilets</div>
+		
+		<div class="c-form-row c-row-checkbox">
+			<input  type="checkbox" id="no-toilet" name="no-toilet"></select>
+			<label  for="no-toilet">None </label>
+		</div>
+
+		<div class="c-form-row">
+			<div class="c-form-col">
+				<label for="num-toilet">Quantity</label>
+				<input id="num-toilet" name="num-toilet" type="number" maxlength="255" value="300"/>
+			</div>
+			
+			<div class="c-form-col">
+				<label for="current-toilet-flowrate">Existing Flow Rate</label>
+				<input id="current-toilet-flowrate" name="current-toilet-flowrate" type="number" maxlength="255" value="2.76"/>				
+			</div>
+		</div>
+
+		<div class="c-form-row">
+			<div class="c-form-col c-form-extra-wide">
+				<label for="toilet-select">New Toilets : </label>
+				<select id="toilet-select" name="toilet-select"></select>
+			</div>
+			
+			<div class="c-form-col">
+				<label for="toilet-cost">Cost </label>
+				<input id="toilet-cost" name="toilet-cost" type="number" maxlength="255" value="130.00"/>
+			</div>
+		</div>
+
+</div>
+
+<div id="form-toilet-addons" class="c-form-section">
+		
+		<div class="c-form-row">
+
+			<div class="c-form-col">
+				<div class="c-form-row c-row-checkbox">
+					<input type="checkbox" id="addon-anglestop" name="addon-anglestop"></select>
+					<label for="addon-anglestop">Angle Stop </label>
+				</div>
+
+				<div class="c-form-row-narrow">
+					<input id="quantity-anglestop" name="quantity-anglestop" type="number" maxlength="255" value="0"/>
+					<label for="quantity-anglestop">Quantity </label>
+				</div>
+
+				<div class="c-form-row-narrow">
+					<input id="amount-anglestop" name="amount-anglestop" type="number" maxlength="255" value="28.00"/>
+					<label for="amount-anglestop">Cost </label>
+				</div>
+			
+			</div>
+			
+			<div class="c-form-col">
+				<div class="c-form-row c-row-checkbox">
+					<input type="checkbox" id="addon-flangerepair" name="addon-flangerepair"></select>
+					<label for="addon-flangerepair">Flange Repair </label>
+				</div>
+
+				<div class="c-form-row-narrow">
+					<input id="quantity-flangerepair" name="quantity-flangerepair" type="number" maxlength="255" value="0"/>
+					<label for="quantity-flangerepair">Quantity </label>
+				</div>
+
+				<div class="c-form-row-narrow">
+					<input id="amount-flangerepair" name="amount-flangerepair" type="number" maxlength="255" value="45.00"/>
+					<label for="amount-flangerepair">Cost </label>
+				</div>
+			</div>
+
+			<div class="c-form-col">
+				<div class="c-form-row c-row-checkbox">
+					<input type="checkbox" id="addon-baseplate" name="addon-baseplate"></select>
+					<label for="addon-baseplate">Base Plate </label>
+				</div>
+				<div class="c-form-row-narrow">
+					<input id="quantity_baseplate" name="quantity-baseplate" type="number" maxlength="255" value="0"/>
+					<label for="quantity_baseplate">Quantity </label>
+				</div>
+				<div class="c-form-row-narrow">
+					<input id="amount_baseplate" name="amount-baseplate" type="number" maxlength="255" value="20.00"/>
+					<label for="amount_baseplate">Cost </label>
+				</div>
+			</div>
+
+			<!-- <div class="c-form-col">
+				<div class="c-form-row c-row-checkbox">
+					<input type="checkbox" id="addon-toiletrebate" name="addon-toiletrebate"></select>
+					<label for="addon-toiletrebate">Toilet Rebate </label>
+				</div>
+				<input id="amount-toiletrebate" name="amount-toiletrebate" type="number" maxlength="255" value="0.00"/>
+			</div> -->
+		</div>
+
+</div>
+      <!-- partial -->
+      <!-- partial:_form-showerheads.html -->
+      <div id="form-showerheads" class="c-form-section">
+
+	<div class="c-form-section-title">Showerheads</div>
+
+	<div class="c-form-row c-row-checkbox">
+		<input  type="checkbox" id="no-shower" name="no-shower"></select>
+		<label  for="no-shower">None </label>
+	</div>
+
+	<div class="c-form-row">
+		<div class="c-form-col">
+			<label for="num-shower">Quantity</label>
+			<input id="num-shower" name="num-shower" type="number" maxlength="255" value=""/>
+		</div>
+		
+		<div class="c-form-col">
+			<label for="current-shower-flowrate">Existing Flow Rate</label>
+			<input id="current-shower-flowrate" name="current-shower-flowrate" type="number" maxlength="255" value="3.0"/>				
+		</div>
+	</div>
+
+	<div class="c-form-row">
+		<div class="c-form-col c-form-extra-wide">
+			<label for="shower-select">New Showerheads : </label>
+			<select id="shower-select" name="shower-select"></select>
+		</div>
+		
+		<div class="c-form-col">
+			<label for="shower-cost">Cost : </label>
+			<input id="shower-cost" name="shower-cost" type="number" maxlength="255" value="15.00" min="0.01" step="0.01" max="2500"/>
+		</div>
+	</div>
+
+</div>
+      <!-- partial -->
+      <!-- partial:_form-aerators.html -->
+      <div id="form-aerators" class="c-form-section">
+
+	<div class="c-form-section-title">Aerators</div>
+	
+	<div class="c-form-row c-row-checkbox">
+		<input  type="checkbox" id="no-faucet-kitchen" name="no-faucet-kitchen"></select>
+		<label  for="no-faucet-kitchen">No Kitchen Aerators </label>
+	</div>
+
+	<div class="c-form-row">
+		<div class="c-form-col">
+			<label for="num-faucet-kitchen">Kitchen Aerators Quantity</label>
+			<input id="num-faucet-kitchen" name="num-faucet-kitchen" type="number" maxlength="255" value="300"/>
+		</div>
+		
+		<div class="c-form-col">
+			<label for="current-faucet-kitchen-flowrate">Existing Flow Rate</label>	
+			<input id="current-faucet-kitchen-flowrate" name="current-faucet-kitchen-flowrate" type="number" maxlength="255" value="2.55"/>
+									
+		</div>
+	</div>
+
+	<div class="c-form-row">
+		<div class="c-form-col c-form-extra-wide">
+			<label for="faucet-kitchen-select">New Kitchen Aerators : </label>
+			<select id="faucet-kitchen-select" name="faucet-kitchen-select"></select>				
+		</div>
+		
+		<div class="c-form-col">
+			<label for="faucet-kitchen-cost">Cost : </label>
+			<input id="faucet-kitchen-cost" name="faucet-kitchen-cost" type="number" maxlength="255" value="0.00" min="0.01" step="0.01" max="2500"/>
+		</div>
+	</div>
+
+	<div class="c-form-row c-row-checkbox">
+		<input  type="checkbox" id="no-faucet-bathroom" name="no-faucet-bathroom"></select>
+		<label  for="no-faucet-bathroom">No Bathroom Aerators </label>
+	</div>
+
+	<div class="c-form-row">
+		<div class="c-form-col">
+			<label for="num-faucet-bathroom">Bathroom Aerators Quantity</label>
+			<input id="num-faucet-bathroom" name="num-faucet-bathroom" type="number" maxlength="255" value="300"/>
+		</div>
+		
+		<div class="c-form-col">
+			<label for="current-faucet-bathroom-flowrate">Existing Flow Rate</label>	
+			<input id="current-faucet-bathroom-flowrate" name="current-faucet-bathroom-flowrate" type="number" maxlength="255" value="2.55"/>
+									
+		</div>
+	</div>
+
+	<div class="c-form-row">
+		<div class="c-form-col c-form-extra-wide">
+			<label for="faucet-bathroom-select">New Bathroom Aerators : </label>
+			<select id="faucet-bathroom-select" name="faucet-bathroom-select"></select>				
+		</div>
+		
+		<div class="c-form-col">
+			<label for="faucet-bathroom-cost">Cost : </label>
+			<input id="faucet-bathroom-cost" name="faucet-bathroom-cost" type="number" maxlength="255" value="0.00" min="0.01" step="0.01" max="2500"/>
+		</div>
+	</div>
+
+</div>
+      <!-- partial -->
+      <!-- partial:_form-addons.html -->
+      <div id="form-addons" class="c-form-section">
+
+	<div class="c-form-section-title">Add-Ons</div>
+	
+	<div class="c-form-subtitle">Toilet Seats</div>
+	
+	<div class="c-form-row c-row-checkbox" style="align-items: flex-start; margin-bottom:3rem" id="toiletseat-select"></div>
+
+	<div class="c-form-subtitle">Supply Lines</div>
+	
+	<div class="c-form-row c-row-checkbox" style="align-items: flex-start;  margin-bottom:3rem" id="supplyline-select"></div>
+
+	<!-- <div class="c-form-subtitle">Warranty Options</div> -->
+
+	<!-- <div class="c-form-row" style="align-items: flex-start;" id="warranty-select"></div>		 -->
+
+</div>
+      <!-- partial -->
+      <!-- partial:_form-totals.html -->
+      <div id="form-totals" class="c-form-section">
+
+	<div class="c-form-section-title">Totals</div>
+		
+	<div class="summary">
+		      
+	    <table class="c-table-summary">
+		    <tr>
+				<td>Products</td>
+				<td>Quantity</td>
+				<td>Cost</td>
+				<td>Total</td>
+			</tr>
+			
+			<tr>
+				<td id="summary-toilet-select"></td>
+				<td id="summary-toilet-quantity"></td>
+				<td id="summary-toilet-cost"></td>
+				<td id="summary-toilet-total"></td>
+			</tr>
+			
+			<tr>
+				<td id="summary-shower-select"></td>
+				<td id="summary-shower-quantity"></td>
+				<td id="summary-shower-cost"></td>
+				<td id="summary-shower-total"></td>
+			</tr>
+			
+			<tr>
+				<td id="summary-faucet-kitchen-select"></td>
+				<td id="summary-faucet-kitchen-quantity"></td>
+				<td id="summary-faucet-kitchen-cost"></td>
+				<td id="summary-faucet-kitchen-total"></td>
+			</tr>
+			
+			<tr>
+				<td id="summary-faucet-bathroom-select"></td>
+				<td id="summary-faucet-bathroom-quantity"></td>
+				<td id="summary-faucet-bathroom-cost"></td>
+				<td id="summary-faucet-bathroom-total"></td>
+			</tr>
+			
+			<tr>
+				<td>Angle Stop</td>
+				<td id="summary-anglestop-quantity"></td>
+				<td id="summary-anglestop-cost"></td>
+				<td id="summary-anglestop-total"></td>
+			</tr>
+			
+			<tr>
+				<td>Flange Repair</td>
+				<td id="summary-flangerepair-quantity"></td>
+				<td id="summary-flangerepair-cost"></td>
+				<td id="summary-flangerepair-total"></td>
+			</tr>
+			
+			<tr>
+				<td>Base Plate</td>
+				<td id="summary-baseplate-quantity"></td>
+				<td id="summary-baseplate-cost"></td>
+				<td id="summary-baseplate-total"></td>
+			</tr>
+			
+			<tr>
+				<td>Toilet Seat</td>
+				<td id="summary-toiletseat-quantity"></td>
+				<td id="summary-toiletseat-cost"></td>
+				<td id="summary-toiletseat-total"></td>
+			</tr>
+			
+			<tr>
+				<td>Supply Line</td>
+				<td id="summary-supplyline-quantity"></td>
+				<td id="summary-supplyline-cost"></td>
+				<td id="summary-supplyline-total"></td>
+			</tr>
+			
+			<!-- <tr>
+				<td>Warranty</td>
+				<td id="summary-warranty-quantity"></td>
+				<td id="summary-warranty-cost"></td>
+				<td id="summary-warranty-total"></td>
+			</tr> -->
+			
+			<tr>
+				<td>Other :</td>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+
+			<tr>
+			 	<td ><input id="other-cost-label" name="other-cost-label"  value="" type="text"></td>
+			 	<td id="other-quantity"><input id="other-quantity" name="other-quantity"  value="0" type="number"></td>
+			 	<td id="other-cost"><input id="other-cost" name="other-cost"  value="0.00" type="number"></td>
+			 	<td id="summary-other-total"></td>
+			</tr>
+			
+	     </table>
+	      
+	  </div>
+
+</div>
+
+<div id="form-totals-results" class="c-form-section">
+
+	<table class="c-table-results">
+
+		<!-- <tr>
+			<td>Subtotal</td>
+			<td id="summary-subtotal"></td>
+		</tr> -->
+		
+		<!-- <tr>
+			<td>Rebate</td>
+			<td id="summary-rebate"></td>
+		</tr> -->
+		
+		<tr>
+			<td>Total</td>
+			<td id="summary-total-cost"></td>
+		</tr>
+		
+		<tr>
+		 	<td>deposit</td>
+		 	<td id="other-cost"><input id="deposit" name="deposit"  value="0.00" type="number"></td>
+		</tr>
+
+	</table>
+
+</div>
+      <!-- partial -->
+    </form>
+
+    <div class="c-results-content">
+      <div class="c-button-holder">
+        <div class="c-form-button">
+              <button class="u-form-btn" onclick="javascript:getPDF();">SAVE PDF</button>
+        </div>
+        <div class="c-form-button">
+              <button class="u-form-btn" onclick="javascript:getPDFcondensed();">PDF COND.</button>
+        </div>
+        <div class="c-form-button">
+              <button class="u-form-btn" onclick="javascript:copylink();">COPY LINK</button>
+        </div>
+      </div>
+
+      <div class="c-form-button-resest" style="background: #0098a6">
+            <button class="u-form-btn reset-btn" onclick="javascript:resetForm();">RESET FORM</button>
+      </div>
+                    
+                    
+      <div class="c-totals-box">
+          <h4>Est. Annual Gallons Saved</h4>
+          <h3 id="gallons-saved">7,521,948.225</h3>
+          <h4>Est. Annual Energy Saved:</h4>
+          <h3 id="energy-saved">4,995 <span style="font-size: 1.8rem">Therm</span></h3>
+          <h4>Est. Annual Money Saved</h4>
+          <h3 id="money-saved">$85,384,66</h3>
+      </div>
+      <div class="c-roi-box">
+          <h4>Return on Investment</h4>
+          <h3><span id="roi"></span><span style="font-size: 1.8rem"> months</span></h3>
+          <h4>Increased Property Value</h4>
+          <div class="input-block" style="justify-content: center">
+                    <input id="cap-rate" name="cap-rate" type="number" maxlength="255" value="0.50"/>
+                    <label for="cap-rate">Cap Rate</label>
+            </div>
+          <h3><span id="propety-value"></span><span style="font-size: 1.8rem"></span></h3>
+      </div>       
+    </div>
+
+  </div>
+
+  <!-- partial:_pdf-page1.html -->
+  <div id="proposal-page-0" class="pdf-page pdf-coverpage canvas_div_pdf" style="background-color:#102a47;">
+	<img src="images/pdf-assets/SASProposal_Template-large-01.png">
+	
+	<div id="pdf-0-name" class="pdf-title-cover" style="left:383px; top: 238px;">Property Title Here</div>
+	<div id="pdf-0-street-address-1" class="pdf-label-cover" style="left:383px; top: 252px;">1234 Addres Line 1 Here</div>
+	<div id="pdf-0-street-address-2" class="pdf-label-cover" style="left:383px; top: 270px;">1234 Addres Line 2 Here</div>
+	
+	<div id="address-3-down" class="pdf-label-cover" style="left:383px; top: 287px;">
+		<span id="pdf-0-city">Dallas</span>, <span id="pdf-0-state">Texas</span> <span id="pdf-0-zip">77777</span>
+	</div>
+
+	<div id="pdf-0-rep-name" class="pdf-title-cover" style="left:383px; top: 344px;">Rep Name Here</div>
+	<div id="pdf-0-rep-title" class="pdf-label-cover" style="left:383px; top: 358px;">Rep Title</div>
+	<div id="pdf-0-phone" class="pdf-label-cover" style="left:383px; top: 376px;">[222] 222-2222</div>
+	<div id="pdf-0-email" class="pdf-label-cover" style="left:383px; top: 394px;">email@sasconserve.com</div>
+
+	<div id="pdf-0-delivery-date" class="pdf-title-cover" style="left:383px; top: 465px;">01/01/2001</div>
+</div>	
+  <!-- partial -->
+
+  <!-- partial:_pdf-page2.html -->
+  <div id="proposal-page-1" class="pdf-page pdf-coverpage canvas_div_pdf" style="background-color:#102a47;">
+	<img src="images/pdf-assets/SASProposal_Template-large-02.png" />
+	
+	<div id="pdf-1-name" class="pdf-bold" style="left:120px; top: 50px;">property name here</div>
+	
+	<div 
+		class="pdf-num"
+		style="left:305px; 
+			   top: 34px;
+			   width: 46px;">
+		<div id="pdf-1-num-units" style="position:relative">200</div>
+	</div>
+
+	<div 
+		class="pdf-num"
+		style="left:305px; 
+			   top: 51px;
+			   width: 46px;">
+		<div id="pdf-1-num-people" style="position:relative">3</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num"
+		style="left:451px; 
+			   top: 34px;
+			   width: 46px;">
+		<div id="pdf-1-heat-cost" style="position:relative">$ 0.60</div>
+	</div> -->
+
+	<div 
+		class="pdf-num"
+		style="left:451px; 
+			   top: 51px;
+			   width: 46px;">
+		<div id="pdf-1-water-cost" style="position:relative">$ 6.06</div>
+	</div>
+
+	<!-- <div id="pdf-1-heat-units" class="pdf-label" style="left:504px; top: 30px;">Rate / Therm</div> -->
+	<div id="pdf-1-water-units" class="pdf-label" style="left:504px; top: 47px;">Rate / 1000 Gallons</div>
+
+	<div 
+		class="pdf-num"
+		style="left:38px; 
+			   top: 129.5px;
+			   width: 46px;">
+		<div id="pdf-1-num-toilet" style="position:relative">200</div>
+	</div>
+
+	<div 
+		class="pdf-num"
+		style="left:150px; 
+			   top: 129.5px;
+			   width: 46px;">
+		<div id="pdf-1-current-toilet-flowrate" style="position:relative">2.76 GPF</div>
+	</div>
+
+	<div class="pdf-checkbox" id="pdf-1-no-toilet" style="left:314px; top: 132px;"></div>
+
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check0" style="left:41px; top: 219px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check1" style="left:149px; top: 219px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check2" style="left:256px; top: 219px;"></div>
+
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check3" style="left:41px; top: 296px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check4" style="left:149px; top: 296px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check5" style="left:256px; top: 296px;"></div>
+
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check6" style="left:41px; top: 375px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check7" style="left:149px; top: 375px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check8" style="left:256px; top: 375px;"></div>
+
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check9" style="left:41px; top: 454px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check10" style="left:149px; top: 454px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-toilet-select-check11" style="left:256px; top: 454px;"></div>
+
+	<div class="pdf-checkbox" id="pdf-1-addon-anglestop" style="left:48px; top: 595px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-addon-flangerepair" style="left:168px; top: 595px;"></div>
+	<div class="pdf-checkbox" id="pdf-1-addon-baseplate" style="left:275px; top: 595px;"></div>
+	<!-- <div class="pdf-checkbox" id="pdf-1-addon-toiletrebate" style="left:401px; top: 595px;"></div> -->
+
+	<div 
+		class="pdf-num"
+		style="left:48px; 
+			   top: 670px;
+			   width: 76px;">
+		<div id="pdf-1-amount-anglestop" style="position:relative">200</div>
+	</div>
+
+	<div 
+		class="pdf-num"
+		style="left:158px; 
+			   top: 670px;
+			   width: 76px;">
+		<div id="pdf-1-amount-flangerepair" style="position:relative">200</div>
+	</div>
+
+	<div 
+		class="pdf-num"
+		style="left:277px; 
+			   top: 670px;
+			   width: 76px;">
+		<div id="pdf-1-amount-baseplate" style="position:relative">200</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num"
+		style="left:395px; 
+			   top: 670px;
+			   width: 76px;">
+		<div id="pdf-1-amount-toiletrebate" style="position:relative">200</div>
+	</div> -->
+
+	<div class="pdf-image" 
+		style="left:400px;
+				top:200px;
+				width: 165px;
+				height: 222px;"
+	><img id="pdf-1-toilet-image" src="" />
+	</div>
+
+	<div 
+		class="pdf-num-big"
+		style="left:174px; 
+			   top: 730px;
+			   width: 108px;">
+		<div id="pdf-1-total-water-saved" style="position:relative">7,464,600.00</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num-big"
+		style="left:174px; 
+			   top: 753px;
+			   width: 108px;">
+		<div id="pdf-1-total-energy-saved" style="position:relative">6,627.29 Therms</div>
+	</div> -->
+
+	<div 
+		class="pdf-num-big"
+		style="left:174px; 
+			   top: 775px;
+			   width: 108px;">
+		<div id="pdf-1-total-money-saved" style="position:relative">$ 49,211.85</div>
+	</div>
+
+	<div 
+		class="pdf-num-large"
+		style="left:480px; 
+			   top: 752px;
+			   width: 120px;">
+		<div id="pdf-1-roi" style="position:relative">6.3</div>
+	</div>
+
+</div>
+  <!-- partial -->
+
+  <!-- partial:_pdf-page3.html -->
+  <div id="proposal-page-2" class="pdf-page pdf-coverpage canvas_div_pdf" style="background-color:#102a47;">
+	<img src="images/pdf-assets/SASProposal_Template-large-03.png" />
+	
+	<div id="pdf-2-name" class="pdf-bold" style="left:120px; top: 50px;">property name here</div>
+	
+	<div 
+		class="pdf-num"
+		style="left:305px; 
+			   top: 34px;
+			   width: 46px;">
+		<div id="pdf-2-num-units" style="position:relative">200</div>
+	</div>
+
+	<div 
+		class="pdf-num"
+		style="left:305px; 
+			   top: 51px;
+			   width: 46px;">
+		<div id="pdf-2-num-people" style="position:relative">3</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num"
+		style="left:451px; 
+			   top: 34px;
+			   width: 46px;">
+		<div id="pdf-2-heat-cost" style="position:relative">$ 0.60</div>
+	</div> -->
+
+	<div 
+		class="pdf-num"
+		style="left:451px; 
+			   top: 51px;
+			   width: 46px;">
+		<div id="pdf-2-water-cost" style="position:relative">$ 6.06</div>
+	</div>
+
+	<!-- <div id="pdf-2-heat-units" class="pdf-label" style="left:504px; top: 30px;">Rate / Therm</div> -->
+	<div id="pdf-2-water-units" class="pdf-label" style="left:504px; top: 47px;">Rate / 1000 Gallons</div>
+
+	<div 
+		class="pdf-num"
+		style="left:38px; 
+			   top: 136px;
+			   width: 46px;">
+		<div id="pdf-2-num-shower" style="position:relative">200</div>
+	</div>
+
+	<div 
+		class="pdf-num"
+		style="left:150px; 
+			   top: 136px;
+			   width: 46px;">
+		<div id="pdf-2-current-shower-flowrate" style="position:relative">2.76 GPF</div>
+	</div>
+
+	<div class="pdf-checkbox" id="pdf-2-no-shower" style="left:314px; top: 138px;"></div>
+
+
+	<div class="pdf-checkbox" id="pdf-2-shower-select-check0" style="left:41px; top: 227px;"></div>
+	<div class="pdf-checkbox" id="pdf-2-shower-select-check1" style="left:132px; top: 227px;"></div>
+	<div class="pdf-checkbox" id="pdf-2-shower-select-check2" style="left:223px; top: 227px;"></div>
+
+	<div class="pdf-checkbox" id="pdf-2-shower-select-check3" style="left:41px; top: 301px;"></div>
+	<div class="pdf-checkbox" id="pdf-2-shower-select-check4" style="left:132px; top: 301px;"></div>
+	<div class="pdf-checkbox" id="pdf-2-shower-select-other" style="left:223px; top: 301px;"></div>
+
+	<div id="pdf-2-shower-select-name" class="pdf-label" style="left:221px; top: 323px;">Other Shower Name</div>
+
+	<div class="pdf-image" 
+		style="left:360px;
+				top:180px;
+				width: 143px;
+				height: 140px;"
+	><img id="pdf-2-shower-image" src="" />
+	</div>
+
+	<!-- aerators -->
+
+	<div 
+		class="pdf-num"
+		style="left:38px; 
+			   top: 436px;
+			   width: 46px;">
+		<div id="pdf-2-num-faucet-kitchen" style="position:relative">200</div>
+	</div>
+	<div 
+		class="pdf-num"
+		style="left:222px; 
+			   top: 436px;
+			   width: 46px;">
+		<div id="pdf-2-current-faucet-kitchen-flowrate" style="position:relative">2.76 GPF</div>
+	</div>
+	<div class="pdf-checkbox" id="pdf-2-no-faucet-kitchen" style="left:389px; top: 438px;"></div>
+	
+	<div class="pdf-checkbox" id="pdf-2-faucet-kitchen-select-check0" style="left:41px; top: 556px;"></div>
+	<div class="pdf-checkbox" id="pdf-2-faucet-kitchen-select-check1" style="left:132px; top: 556px;"></div>
+	<div class="pdf-checkbox" id="pdf-2-faucet-kitchen-select-check2" style="left:41px; top: 627px;"></div>
+
+	<div class="pdf-image" 
+		style="left:200px;
+				top:516px;
+				width: 106px;
+				height: 104px;"
+	><img id="pdf-2-faucet-kitchen-image" src="" />
+	</div>
+
+
+	<div 
+		class="pdf-num"
+		style="left:38px; 
+			   top: 460px;
+			   width: 46px;">
+		<div id="pdf-2-num-faucet-bathroom" style="position:relative">200</div>
+	</div>
+	<div 
+		class="pdf-num"
+		style="left:222px; 
+			   top: 460px;
+			   width: 46px;">
+		<div id="pdf-2-current-faucet-bathroom-flowrate" style="position:relative">2.76 GPF</div>
+	</div>
+	<div class="pdf-checkbox" id="pdf-2-no-faucet-bathroom" style="left:389px; top: 462px;"></div>
+
+	<div class="pdf-checkbox" id="pdf-2-faucet-bathroom-select-check0" style="left:356px; top: 556px;"></div>
+	<div class="pdf-checkbox" id="pdf-2-faucet-bathroom-select-check1" style="left:447px; top: 556px;"></div>
+	<div class="pdf-checkbox" id="pdf-2-faucet-bathroom-select-check2" style="left:356px; top: 627px;"></div>
+	<div class="pdf-checkbox" id="pdf-2-faucet-bathroom-select-other" style="left:447px; top: 627px;"></div>
+
+	<div class="pdf-image" 
+		style="left:506px;
+				top:516px;
+				width: 106px;
+				height: 104px;"
+	><img id="pdf-2-faucet-bathroom-image" src="" />
+	</div>
+
+
+	<div id="pdf-2-faucet-bathroom-select-name" class="pdf-label" style="left:444px; top: 650px;">Other Faucet Name</div>
+
+
+
+
+	<div 
+		class="pdf-num-big"
+		style="left:174px; 
+			   top: 730px;
+			   width: 108px;">
+		<div id="pdf-2-total-water-saved" style="position:relative">7,464,600.00</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num-big"
+		style="left:174px; 
+			   top: 753px;
+			   width: 108px;">
+		<div id="pdf-2-total-energy-saved" style="position:relative">6,627.29 Therms</div>
+	</div> -->
+
+	<div 
+		class="pdf-num-big"
+		style="left:174px; 
+			   top: 775px;
+			   width: 108px;">
+		<div id="pdf-2-total-money-saved" style="position:relative">$ 49,211.85</div>
+	</div>
+
+	<div 
+		class="pdf-num-large"
+		style="left:480px; 
+			   top: 752px;
+			   width: 120px;">
+		<div id="pdf-2-roi" style="position:relative">6.3</div>
+	</div>
+
+</div>
+  <!-- partial -->
+
+  <!-- partial:_pdf-page4.html -->
+  <div id="proposal-page-3" class="pdf-page pdf-coverpage canvas_div_pdf" style="background-color:#102a47;">
+	<img src="images/pdf-assets/SASProposal_Template-large-04.png" />
+	
+	<div id="pdf-3-name" class="pdf-bold" style="left:120px; top: 50px;">property name here</div>
+	
+	<div 
+		class="pdf-num"
+		style="left:305px; 
+			   top: 34px;
+			   width: 46px;">
+		<div id="pdf-3-num-units" style="position:relative">200</div>
+	</div>
+
+	<div 
+		class="pdf-num"
+		style="left:305px; 
+			   top: 51px;
+			   width: 46px;">
+		<div id="pdf-3-num-people" style="position:relative">3</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num"
+		style="left:451px; 
+			   top: 34px;
+			   width: 46px;">
+		<div id="pdf-3-heat-cost" style="position:relative">$ 0.60</div>
+	</div> -->
+
+	<div 
+		class="pdf-num"
+		style="left:451px; 
+			   top: 51px;
+			   width: 46px;">
+		<div id="pdf-3-water-cost" style="position:relative">$ 6.06</div>
+	</div>
+
+	<!-- <div id="pdf-3-heat-units" class="pdf-label" style="left:504px; top: 30px;">Rate / Therm</div> -->
+	<div id="pdf-3-water-units" class="pdf-label" style="left:504px; top: 47px;">Rate / 1000 Gallons</div>
+	
+	<div class="pdf-checkbox" id="pdf-3-addon-check0" style="left:39px; top: 205px;"></div>
+	<div class="pdf-checkbox" id="pdf-3-addon-check1" style="left:130px; top: 205px;"></div>
+
+	<div class="pdf-checkbox" id="pdf-3-addon-check2" style="left:39px; top: 350px;"></div>
+	<div class="pdf-checkbox" id="pdf-3-addon-check3" style="left:130px; top: 350px;"></div>
+
+	<!-- <div class="pdf-checkbox" id="pdf-3-addon-check4" style="left:40px; top: 496px;"></div>
+	<div class="pdf-checkbox" id="pdf-3-addon-check5" style="left:181px; top: 496px;"></div>
+	<div class="pdf-checkbox" id="pdf-3-addon-check6" style="left:329px; top: 496px;"></div> -->
+
+	<div 
+		class="pdf-num-big"
+		style="left:174px; 
+			   top: 730px;
+			   width: 108px;">
+		<div id="pdf-3-total-water-saved" style="position:relative">7,464,600.00</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num-big"
+		style="left:174px; 
+			   top: 753px;
+			   width: 108px;">
+		<div id="pdf-3-total-energy-saved" style="position:relative">6,627.29 Therms</div>
+	</div> -->
+
+	<div 
+		class="pdf-num-big"
+		style="left:174px; 
+			   top: 775px;
+			   width: 108px;">
+		<div id="pdf-3-total-money-saved" style="position:relative">$ 49,211.85</div>
+	</div>
+
+	<div 
+		class="pdf-num-large"
+		style="left:480px; 
+			   top: 752px;
+			   width: 120px;">
+		<div id="pdf-3-roi" style="position:relative">6.3</div>
+	</div>
+
+</div>
+  <!-- partial -->
+
+   <!-- partial:_pdf-page5.html -->
+  <div id="proposal-page-4" class="pdf-page pdf-coverpage canvas_div_pdf" style="background-color:#102a47;">
+	<img src="images/pdf-assets/SASProposal_Template-large-05.png" />
+
+	<div id="pdf-4-name" class="pdf-bold" style="left:120px; top: 50px;">property name here</div>
+	
+	<div 
+		class="pdf-num"
+		style="left:305px; 
+			   top: 34px;
+			   width: 46px;">
+		<div id="pdf-4-num-units" style="position:relative">200</div>
+	</div>
+
+	<div 
+		class="pdf-num"
+		style="left:305px; 
+			   top: 51px;
+			   width: 46px;">
+		<div id="pdf-4-num-people" style="position:relative">3</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num"
+		style="left:451px; 
+			   top: 34px;
+			   width: 46px;">
+		<div id="pdf-4-heat-cost" style="position:relative">$ 0.60</div>
+	</div> -->
+
+	<div 
+		class="pdf-num"
+		style="left:451px; 
+			   top: 51px;
+			   width: 46px;">
+		<div id="pdf-4-water-cost" style="position:relative">$ 6.06</div>
+	</div>
+
+	<!-- <div id="pdf-4-heat-units" class="pdf-label" style="left:504px; top: 30px;">Rate / Therm</div> -->
+	<div id="pdf-4-water-units" class="pdf-label" style="left:504px; top: 47px;">Rate / 1000 Gallons</div>
+
+	<!-- toilet -->
+
+	<div class="pdf-image" 
+		style="left:38px;
+				top:164px;
+				width: 61px;
+				height: 82px;"
+	><img id="pdf-4-toilet-image" src="" />
+	</div>
+
+	<div id="pdf-4-toilet-name" class="pdf-product-name" style="left:124px; top: 175px;">name</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 167px;
+			   width: 46px;">
+		<div id="pdf-4-num-toilet" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 167px;
+			   width: 46px;">
+		<div id="pdf-4-toilet-cost" style="position:relative">$ 0.60</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 167px;
+			   width: 66px;">
+		<div id="pdf-4-toilet-total" style="position:relative">$ 6.06</div>
+	</div>
+
+	<!-- shower -->
+
+	<div class="pdf-image" 
+		style="left:38px;
+				top:270px;
+				width: 61px;
+				height: 62px;"
+	><img id="pdf-4-shower-image" src="" />
+	</div>
+
+	<div id="pdf-4-shower-name" class="pdf-product-name" style="left:124px; top: 285px;">name</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 264px;
+			   width: 46px;">
+		<div id="pdf-4-num-shower" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 264px;
+			   width: 46px;">
+		<div id="pdf-4-shower-cost" style="position:relative">$ 0.60</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 264px;
+			   width: 66px;">
+		<div id="pdf-4-shower-total" style="position:relative">$ 6.06</div>
+	</div>
+
+	<!-- Faucet Kitchen -->
+
+	<div class="pdf-image" 
+		style="left:38px;
+				top:364px;
+				width: 61px;
+				height: 62px;"
+	><img id="pdf-4-faucet-kitchen-image" src="" />
+	</div>
+
+	<div id="pdf-4-faucet-kitchen-name" class="pdf-product-name" style="left:124px; top: 379px;">name</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 360px;
+			   width: 46px;">
+		<div id="pdf-4-num-faucet-kitchen" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 360px;
+			   width: 46px;">
+		<div id="pdf-4-faucet-kitchen-cost" style="position:relative">$ 0.60</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 360px;
+			   width: 66px;">
+		<div id="pdf-4-faucet-kitchen-total" style="position:relative">$ 6.06</div>
+	</div>
+
+	<!-- Faucet Bathroom -->
+
+	<div class="pdf-image" 
+		style="left:38px;
+				top:459px;
+				width: 61px;
+				height: 62px;"
+	><img id="pdf-4-faucet-bathroom-image" src="" />
+	</div>
+
+	<div id="pdf-4-faucet-bathroom-name" class="pdf-product-name" style="left:124px; top: 482px;">name</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 456px;
+			   width: 46px;">
+		<div id="pdf-4-num-faucet-bathroom" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 456px;
+			   width: 46px;">
+		<div id="pdf-4-faucet-bathroom-cost" style="position:relative">$ 0.60</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 456px;
+			   width: 66px;">
+		<div id="pdf-4-faucet-bathroom-total" style="position:relative">$ 6.06</div>
+	</div>
+
+	<!-- addons -->
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 566px;
+			   width: 46px;">
+		<div id="pdf-4-anglestop-quantity" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 566px;
+			   width: 46px;">
+		<div id="pdf-4-anglestop-cost" style="position:relative">$ 0.60</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 566px;
+			   width: 66px;">
+		<div id="pdf-4-anglestop-total" style="position:relative">$ 6.06</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 585px;
+			   width: 46px;">
+		<div id="pdf-4-flangerepair-quantity" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 585px;
+			   width: 46px;">
+		<div id="pdf-4-flangerepair-cost" style="position:relative">$ 0.60</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 585px;
+			   width: 66px;">
+		<div id="pdf-4-flangerepair-total" style="position:relative">$ 6.06</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 603px;
+			   width: 46px;">
+		<div id="pdf-4-baseplate-quantity" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 603px;
+			   width: 46px;">
+		<div id="pdf-4-baseplate-cost" style="position:relative">$ 0.60</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 603px;
+			   width: 66px;">
+		<div id="pdf-4-baseplate-total" style="position:relative">$ 6.06</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 619px;
+			   width: 46px;">
+		<div id="pdf-4-toiletseat-quantity" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 619px;
+			   width: 46px;">
+		<div id="pdf-4-toiletseat-cost" style="position:relative">$ 0.60</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 619px;
+			   width: 66px;">
+		<div id="pdf-4-toiletseat-total" style="position:relative">$ 6.06</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 638px;
+			   width: 46px;">
+		<div id="pdf-4-supplyline-quantity" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 638px;
+			   width: 46px;">
+		<div id="pdf-4-supplyline-cost" style="position:relative">$ 0.60</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 638px;
+			   width: 66px;">
+		<div id="pdf-4-supplyline-total" style="position:relative">$ 6.06</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 655px;
+			   width: 46px;">
+		<div id="pdf-4-warranty-quantity" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 655px;
+			   width: 46px;">
+		<div id="pdf-4-warranty-cost" style="position:relative">$ 0.00</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 655px;
+			   width: 66px;">
+		<div id="pdf-4-warranty-total" style="position:relative">$ 0.00</div>
+	</div> -->
+
+
+	<div id="pdf-4-other-cost-label" class="pdf-label" style="left:75px; top: 655px;">none</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:407px; 
+			   top: 655px;
+			   width: 46px;">
+		<div id="pdf-4-other-quantity" style="position:relative">3</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:478px; 
+			   top: 655px;
+			   width: 46px;">
+		<div id="pdf-4-other-cost" style="position:relative">$ 0.00</div>
+	</div>
+
+	<div 
+		class="pdf-num-grey"
+		style="left:535px; 
+			   top: 655px;
+			   width: 66px;">
+		<div id="pdf-4-other-cost-total" style="position:relative">$ 0.00</div>
+	</div>
+
+
+	<!-- totals -->
+
+	<div 
+		class="pdf-num-large"
+		style="left:166px; 
+			   top: 716px;
+			   width: 120px;
+			   font-size:14px;">
+		<div id="pdf-4-roi" style="position:relative">6.3</div>
+	</div>
+
+	<div 
+		class="pdf-num-big"
+		style="left:195px; 
+			   top: 739px;
+			   width: 108px;
+			   font-size:10px;">
+		<div id="pdf-4-total-water-saved" style="position:relative">7,464,600.00</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num-big"
+		style="left:195px; 
+			   top: 756px;
+			   width: 108px;
+			   font-size:10px;">
+		<div id="pdf-4-total-energy-saved" style="position:relative">6,627.29 Therms</div>
+	</div> -->
+
+	<div 
+		class="pdf-num-big"
+		style="left:195px; 
+			   top: 764px;
+			   width: 108px;
+			   font-size:10px;">
+		<div id="pdf-4-total-money-saved" style="position:relative">$ 49,211.85</div>
+	</div>
+
+	<div 
+		class="pdf-num-big"
+		style="left:195px; 
+			   top: 791px;
+			   width: 108px;
+			   font-size:10px;">
+		<div id="pdf-4-property-value" style="position:relative">$ 49,211.85</div>
+	</div>
+
+	<div 
+		class="pdf-num-big"
+		style="left:491px; 
+			   top: 722px;
+			   width: 108px;
+			   font-size: 9px;
+			   font-weight:500;
+			   text-align:right;">
+		<div id="pdf-4-subtotal" style="position:relative">$ 49,211.85</div>
+	</div>
+
+	<!-- <div 
+		class="pdf-num-big"
+		style="left:491px; 
+			   top: 737px;
+			   width: 108px;
+			   font-size: 9px;
+			   font-weight:500;
+			   color: #0098a6;
+			   text-align: right;">
+		<div id="pdf-4-rebate" style="position:relative">$ 49,211.85</div>
+	</div> -->
+
+	<div 
+		class="pdf-num-big"
+		style="left:501px; 
+			   top: 758px;
+			   width: 108px;
+			   text-align: right;">
+		<div id="pdf-4-total-cost" style="position:relative">$ 49,211.85</div>
+	</div>
+
+	<div 
+		class="pdf-num-big"
+		style="left:500px; 
+			   top: 775px;
+			   width: 108px;
+			   font-weight:500;
+			   color: gray;
+			   font-size: 10px;
+			   text-align: right;">
+		<div id="pdf-4-deposit" style="position:relative">$ 49,211.85</div>
+	</div>
+
+
+</div>
+  <!-- partial -->
+  
+  <!-- partial:_pdf-pageCond.html -->
+  <div id="proposal-page-cond" class="pdf-page pdf-coverpage canvas_div_pdf" style="background-color:#102a47;">
+	<img src="images/pdf-assets/SASProposal_Template-large-Cond.png" />
+
+	<div id="pdf-cond-name" class="pdf-bold" style="left:34px; top: 173px; font-size: 11px">property name here</div>
+	
+	<div 
+		class="pdf-num"
+		style="left:398px; 
+			   top: 173px;
+			   width: 46px;
+			   font-size: 11px;
+			   text-align: left;">
+		<div id="pdf-cond-num-units" style="position:relative">200</div>
+	</div>
+
+	<div 
+		class="pdf-num"
+		style="left:495px; 
+			   top: 173px;
+			   width: 46px;
+			   font-size: 11;
+			   text-align: left;">
+		<div id="pdf-cond-num-people" style="position:relative">3</div>
+	</div>
+
+	<!-- toilet -->
+
+	<div class="pdf-image" 
+		style="left:55px;
+				top:247px;
+				width: 95px;
+				height: 128px;"
+	><img id="pdf-cond-toilet-image" src="" />
+	</div>
+	
+	<div id="pdf-cond-toilet-brand" class="pdf-product-brand" style="left:74px; top: 389px;">STEALTH</div>
+	<div id="pdf-cond-toilet-name" class="pdf-product-name" style="left:74px; top: 403px;">name</div>
+
+	<!-- shower -->
+
+	<div class="pdf-image" 
+		style="left:200px;
+				top:270px;
+				width: 89px;
+				height: 90px;"
+	><img id="pdf-cond-shower-image" src="" />
+	</div>
+	
+	<div id="pdf-cond-shower-brand" class="pdf-product-brand" style="left:221px; top: 389px;">Niagara</div>
+	<div id="pdf-cond-shower-name" class="pdf-product-name" style="left:221px; top: 403px;">name</div>
+
+	<!-- Faucet Kitchen -->
+
+	<div class="pdf-image" 
+		style="left:333px;
+				top:270px;
+				width: 89px;
+				height: 90px;"
+	><img id="pdf-cond-faucet-kitchen-image" src="" />
+	</div>
+
+	<div id="pdf-cond-faucet-kitchen-brand" class="pdf-product-brand" style="left:362px; top: 389px;">Niagara</div>
+	<div id="pdf-cond-faucet-kitchen-name" class="pdf-product-name" style="left:362px; top: 403px;">name</div>
+
+	
+	<!-- Faucet Bathroom -->
+
+	<div class="pdf-image" 
+		style="left:478px;
+				top:270px;
+				width: 79px;
+				height: 80px;"
+	><img id="pdf-cond-faucet-bathroom-image" src="" />
+	</div>
+
+	<div id="pdf-cond-faucet-bathroom-brand" class="pdf-product-brand" style="left:500px; top: 389px;">Niagara</div>
+	<div id="pdf-cond-faucet-bathroom-name" class="pdf-product-name" style="left:500px; top: 403px;">name</div>
+
+	
+
+	<!-- totals -->
+
+	<div 
+		class="pdf-num-large"
+		style="left:161px; 
+			   top: 503px;
+			   width: 120px;
+			   font-size:22px;
+			   text-align: left;
+			   font-weight: 400;
+				   font-family: 'Roboto Condensed', sans-serif;">
+		<div id="pdf-cond-roi" style="position:relative">6.3</div>
+	</div>
+
+	<div 
+		class="pdf-num-big"
+		style="left:491px; 
+			   top: 503px;
+			   width: 108px;
+			   font-size:22px;
+				text-align: left;
+				font-weight: 400;
+				font-family: 'Roboto Condensed', sans-serif;">
+		<div id="pdf-cond-total-water-saved" style="position:relative">7,464,600.00</div>
+	</div>
+
+	<div 
+		class="pdf-num-big"
+		style="left:317px; 
+			   top: 582px;
+			   text-align: left;
+			   font-size:22px;
+			   color:white;
+			   font-weight: 400;
+			   font-family: 'Roboto Condensed', sans-serif;">
+		<div id="pdf-cond-total-cost" style="position:relative">$49,211.85</div>
+	</div>
+
+	<div 
+		class="pdf-num-big"
+		style="left:449px; 
+			   top: 660px;
+			   text-align: left;
+			   font-size:22px;
+			   color:white;
+			   font-weight: 400;
+			   font-family: 'Roboto Condensed', sans-serif;">
+		<div id="pdf-cond-total-money-saved" style="position:relative">$49,211.85</div>
+	</div>
+
+	<div 
+		class="pdf-num-big"
+		style="left:473px; 
+			   top: 736px;
+			   text-align: left;
+			   font-size:22px;
+			   color:white;
+			   font-weight: 400;
+			   font-family: 'Roboto Condensed', sans-serif;">
+		<div id="pdf-cond-property-value" style="position:relative">$49,211.85</div>
+	</div>
+
+</div>
+  <!-- partial -->
+
+  <div id="tempDiv"></div>
+
+</body>
+<!-- partial -->
+
+</html>
